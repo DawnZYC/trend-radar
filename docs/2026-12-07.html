@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trend Radar · 2026-12-07</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --paper: #ECF1F2; --grid: rgba(23, 62, 71, .10); --card: rgba(255, 255, 255, .75);
+  --ink: #10282E; --dim: #5C7379; --line: #C8D7DB;
+  --blip: #177A5B; --surge: #D14E0C;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--ink); background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  font-family: "IBM Plex Sans", -apple-system, sans-serif;
+  line-height: 1.65;
+}
+.wrap { max-width: 760px; margin: 0 auto; padding: 48px 20px 72px; }
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--blip); outline-offset: 3px; }
+header.site { display: flex; align-items: center; gap: 20px; margin-bottom: 8px; }
+.dial { flex: none; width: 62px; height: 62px; border-radius: 50%;
+  border: 1.5px solid var(--ink); position: relative; overflow: hidden;
+  background:
+    repeating-radial-gradient(circle at 50% 50%, transparent 0 9px, var(--grid) 9px 10px),
+    var(--paper); }
+.dial::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(23,122,91,.5), transparent 80deg);
+  animation: sweep 5s linear infinite; }
+@keyframes sweep { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .dial::after { animation: none; } }
+.masthead h1 { margin: 0; font-family: "Saira Condensed", sans-serif;
+  font-weight: 600; font-size: 40px; letter-spacing: .14em; text-transform: uppercase; }
+.masthead .eyebrow { font-family: "IBM Plex Mono", monospace; font-size: 12px;
+  letter-spacing: .18em; color: var(--dim); text-transform: uppercase; }
+.rule { border: 0; border-top: 1.5px solid var(--ink); margin: 22px 0 0; }
+.rule + .sub { display: flex; justify-content: space-between; gap: 12px;
+  font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--dim);
+  padding-top: 6px; margin-bottom: 40px; flex-wrap: wrap; }
+.mono { font-family: "IBM Plex Mono", monospace; }
+footer.site { margin-top: 56px; font-family: "IBM Plex Mono", monospace;
+  font-size: 12px; color: var(--dim); }
+footer.site a { color: var(--dim); }
+
+.back { font-family: "IBM Plex Mono", monospace; font-size: 13px;
+  text-decoration: none; color: var(--dim); }
+.back:hover { color: var(--ink); }
+header.site { margin-top: 18px; }
+.overview { border-left: 3px solid var(--ink); background: var(--card);
+  padding: 18px 22px; margin: 0 0 36px; }
+.overview .tag { font-family: "IBM Plex Mono", monospace; font-size: 11px;
+  letter-spacing: .18em; color: var(--dim); display: block; margin-bottom: 8px; }
+.card { background: var(--card); border: 1px solid var(--line); padding: 18px 22px;
+  margin-bottom: 14px; }
+.card .head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.card .name { font-family: "IBM Plex Mono", monospace; font-weight: 500;
+  font-size: 16px; text-decoration: none; }
+.card .name:hover { color: var(--blip); }
+.sig { display: inline-flex; gap: 3px; align-items: baseline; }
+.sig i { width: 5px; border-radius: 1px; background: var(--line); }
+.sig i.on { background: var(--blip); }
+.sig i:nth-child(1) { height: 6px; } .sig i:nth-child(2) { height: 9px; }
+.sig i:nth-child(3) { height: 12px; } .sig i:nth-child(4) { height: 15px; }
+.sig i:nth-child(5) { height: 18px; }
+.badge { font-family: "IBM Plex Mono", monospace; font-size: 11px;
+  letter-spacing: .1em; color: #fff; background: var(--surge);
+  padding: 2px 7px; border-radius: 2px; }
+.meta { font-family: "IBM Plex Mono", monospace; font-size: 12px;
+  color: var(--dim); margin: 6px 0 10px; }
+.card p { margin: 6px 0; }
+.card .why { color: var(--dim); font-size: 14px; }
+</style></head>
+<body><div class="wrap">
+<a class="back" href="index.html">&larr; SCAN LOG</a>
+<header class="site">
+  <div class="dial" aria-hidden="true"></div>
+  <div class="masthead">
+    <div class="eyebrow">scan report · 25 signals</div>
+    <h1>2026-12-07</h1>
+  </div>
+</header>
+<hr class="rule">
+<div class="sub"><span>TREND RADAR</span><span>github trending · ai digest</span></div>
+<div class="overview"><span class="tag">OVERVIEW</span>今天的GitHub Trending项目展示了AI与开发工具的强劲结合趋势。多个项目在提升开发效率和用户体验方面展现了独特的潜力。最值得关注的三个项目分别是Strata、OmniRoute和Bitcoin Core。Strata作为一个强大的AI模型推理引擎，支持本地运行多种AI工具，改变了用户的工作方式。OmniRoute通过整合不同AI提供商的服务，显著优化了API调用的管理，降低了开发成本。而Bitcoin Core则作为比特币网络的核心软件，持续推动去中心化支付的发展，具有深远的金融影响力。这些项目不仅解决了各自领域中的关键问题，也为技术社区带来了新的机遇和挑战。</div>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/Niko1221/Strata">Niko1221/Strata</a>
+    <span class="sig" role="img" aria-label="关注度 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+    
+  </div>
+  <div class="meta">AI/前端 · C++
+    · +1170 today · 54340 stars</div>
+  <p>Strata 是一个强大的 AI 模型推理引擎，支持多种主流硬件，允许用户在个人计算机上本地运行和使用 AI 工具，具有一键安装功能。</p>
+  <p class="why">解决了在普通消费硬件上运行大型 AI 模型的难题，使用户能够本地进行 AI 计算，提升了可及性与灵活性。 — 该项目支持各种主流硬件，并简化了用户的安装和使用过程，有潜力改变许多用户的工作方式和 AI 应用场景。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/bitcoin/bitcoin">bitcoin/bitcoin</a>
+    <span class="sig" role="img" aria-label="关注度 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+    
+  </div>
+  <div class="meta">区块链/加密货币 · C++
+    · +276 today · 91773 stars</div>
+  <p>Bitcoin Core是一个重要的区块链软件项目，支持比特币网络的核心功能和结构。</p>
+  <p class="why">解决了数字货币的去中心化支付问题；提供了安全、可靠的比特币交易环境。 — 比特币是首个成功的加密货币，改变了全球金融支付方式。作为其核心软件，Bitcoin Core在技术和社区影响力上都具备深远意义。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/cheaper-inference/OmniRoute">cheaper-inference/OmniRoute</a>
+    <span class="sig" role="img" aria-label="关注度 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+    
+  </div>
+  <div class="meta">AI/开发工具/前端 · TypeScript
+    · +221 today · 92653 stars</div>
+  <p>OmniRoute 是一个免费的 AI 网关，通过一个 API 整合多种 AI 提供商的免费和付费服务，有效管理 API 调用的配额</p>
+  <p class="why">解决了不同 AI 提供商 API 访问的复杂性，优化了免费配额的利用率。 — 该项目提供了整合多种 AI 资源的能力，可以大大节省开发和使用成本，且作为开源项目，具有良好的社区支持潜力，可能改变开发者使用 AI 服务的方式。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/RinDig/icm-architect">RinDig/icm-architect</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">前端/人工智能工具 · Python
+    · +2723 today · 7473 stars</div>
+  <p>这个项目提供了一种新的方法来构建和重构智能代理的工作空间，具有简化操作和增强可读性的潜力。</p>
+  <p class="why">通过将复杂的流程和问题以可解释的上下文结构呈现，解决了传统多代理框架下的复杂性和可维护性问题。 — 此项目在优化智能代理操作和提升用户交流方面具有重要潜力，尤其适用于需要高效管理多种流程的场景。相比传统方案，其结构化的文件管理方式也允许更大的灵活性和可扩展性。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/stablyai/orca">stablyai/orca</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/开发工具 · TypeScript
+    · +1870 today · 160787 stars</div>
+  <p>Orca是一个强大的工具，让用户能够通过各种渠道运行和管理多个AI代理，提升了开发和协作效率。</p>
+  <p class="why">简化了多AI代理的管理与调用过程，使开发者能够更高效地处理任务和协作。 — Orca不仅支持多种平台与AI模型，还提供了跨应用的接口，凸显了其在未来工作流程中的潜力，值得关注。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/VoltAgent/awesome-design-md">VoltAgent/awesome-design-md</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">前端/UI 设计
+    · +1682 today · 135956 stars</div>
+  <p>这是一个关于 DESIGN.md 文件的集合，用户可以通过它来生成高质量、一致的用户界面。</p>
+  <p class="why">解决了设计与开发之间的沟通问题，并简化了 UI 生成过程。 — 该项目通过整合设计系统和 AI 生成，能够提升开发效率和设计一致性，具有较大潜力影响前端开发工作流程。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/mattpocock/skills">mattpocock/skills</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">开发工具 · Shell
+    · +1117 today · 341363 stars</div>
+  <p>该项目提供了一系列工程师日常使用的技能工具，易于定制和组合，旨在简化开发过程。</p>
+  <p class="why">解决了在应用开发中流程控制和处理bug的困难，使多个AI模型之间的技能管理更加灵活。 — 该项目通过提供可组合且容易适应的工具，帮助开发者提高生产力，潜力巨大，尤其在AI和自动化开发领域具有重要意义。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/thesysdev/openui">thesysdev/openui</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">前端/开源/UI · TypeScript
+    · +1056 today · 19484 stars</div>
+  <p>OpenUI 是一个框架无关的生成式 UI 框架，旨在简化模型生成的用户界面开发，支持多种主流前端框架。</p>
+  <p class="why">为开发人员提供了一种紧凑的语言和组件库，以减少构建生成式用户界面的复杂性和开发时间，提升开发效率。 — 该项目提供了一种创新的方法来生成和渲染用户界面，同时支持多种框架，填补了前端开发中的一个显著空白，具有很大的潜力。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/Alishahryar1/free-claude-code">Alishahryar1/free-claude-code</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/开发工具 · Python
+    · +736 today · 77826 stars</div>
+  <p>这是一个利用多种AI模型的开源工具，允许用户通过不同平台访问和使用免费的大量AI计算资源。</p>
+  <p class="why">解决了用户在不同环境下如何更加方便地访问多种AI模型的问题，提高了开发效率和灵活性。 — 该项目汇集了多种AI计算资源，并允许用户灵活调用，具有很大的潜力来改变开发者的工作模式，尤其在快速原型开发和工具集成方面。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/Infisical/infisical">Infisical/infisical</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">安全工具/秘密管理 · TypeScript
+    · +702 today · 32659 stars</div>
+  <p>Infisical是一个开源安全基础设施平台，旨在集中管理应用程序的机密、证书、特权访问和人工智能代理的访问权限。</p>
+  <p class="why">解决了安全工具使用复杂、难以管理的问题，通过集中化管理和可视化操作提高了安全性。 — 项目结合了秘密管理、证书管理与人工智能，针对开发团队提供了易用性与安全性，这在当今重视安全的环境中极具价值，有潜力改变团队处理信息安全的方式。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">nextlevelbuilder/ui-ux-pro-max-skill</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/设计工具 · Python
+    · +606 today · 159997 stars</div>
+  <p>该项目提供了一个基于AI的设计工具，帮助用户在多个平台上构建专业的UI/UX。</p>
+  <p class="why">解决了快速设计高质量UI/UX的需求，降低了设计门槛。 — 项目使用AI技术提升了设计效率，具有广泛的应用潜力，但仍需进一步验证其设计品质和用户反馈。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/unslothai/unsloth">unslothai/unsloth</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/开源工具/前端 · Python
+    · +476 today · 81733 stars</div>
+  <p>Unsloth 是一款桌面应用程序，旨在本地运行和训练大型语言模型及扩散模型。</p>
+  <p class="why">提供了一个用户友好的图形界面，允许用户在本地环境中运行和微调多个AI模型，解决了当前依赖云环境进行模型训练的问题。 — 该项目具有较强的实用性和广泛的应用前景，能够为研究者和开发者提供显著便利，有潜力推动本地AI模型训练与应用的普及。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/andrewyng/openworker">andrewyng/openworker</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">工具/开发工具 · Python
+    · +427 today · 21483 stars</div>
+  <p>OpenWorker 提供一个支持 AI 任务的桌面应用程序及开发工具包，旨在提高日常工作的效率和便捷性。</p>
+  <p class="why">解决日常工作中高效处理任务的需求，并允许开发者构建集成 AI 功能的桌面和网络应用。 — 项目结合了 AI 助手与 SDK，缩短了用户从请求到任务完成的时间，具备实用性和创新性。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/ChromeDevTools/chrome-devtools-mcp">ChromeDevTools/chrome-devtools-mcp</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">前端/自动化工具 · TypeScript
+    · +405 today · 61402 stars</div>
+  <p>一个用于控制和检查实时Chrome浏览器的工具，适合与AI编程助手结合使用，提升开发效率与调试能力。</p>
+  <p class="why">为AI编程助手提供了更好的浏览器控制、调试、性能分析能力，让开发者可以依赖自动化进行高效调试。 — 该项目将AI与Chrome DevTools结合，推动了自动化测试与调试的新可能性，对开发工作流程具有重要影响。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/ArnasDon/wacrm">ArnasDon/wacrm</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">开源 CRM · TypeScript
+    · +357 today · 3625 stars</div>
+  <p>wacrm 是一个开源的 WhatsApp CRM 模板，旨在为用户提供自主托管的多功能客户关系管理解决方案。</p>
+  <p class="why">解决了 WhatsApp 商业用户的客户管理需求，提供了自主托管和无代码自动化的使用方案。 — 该项目满足市场对自托管解决方案的需求，且提供与传统订阅 CRM 的竞争优势，有潜力改变小型企业的客户管理方式。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/ayghri/i-have-adhd">ayghri/i-have-adhd</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">前端/开发工具/生产力 · Python
+    · +338 today · 64991 stars</div>
+  <p>该项目旨在帮助ADHD用户更加清晰直观地获取编码助手的回答，减少信息冗余。</p>
+  <p class="why">解决了ADHD用户在获取编程助手回应时面临的信息过载问题；提升了交互的效率和实用性。 — 项目提供了一种特定用户群体的需求解决方案，通过简化信息输出格式，有潜力显著改善相关用户的工作体验，尤其是在编程领域。因此值得关注。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/jundot/omlx">jundot/omlx</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/前端/基础设施 · Python
+    · +306 today · 24800 stars</div>
+  <p>oMLX 是一款专为 Apple Silicon 优化的 LLM 推理服务器，采用连续批处理和 SSD 缓存，旨在提升本地 LLM 的使用效率和便捷性。</p>
+  <p class="why">解决了使用本地 LLM 时控制与便利之间的矛盾，提高了模型使用的灵活性和实用性。 — 该项目通过优化 Apple Silicon 的推理过程，使本地 LLM 的使用变得更加高效和易于管理，尤其适合开发者，因此在实际应用中可能改变某些工作方式。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/jesdga95/basalt">jesdga95/basalt</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/推理引擎 · C++
+    · +304 today · 3511 stars</div>
+  <p>Basalt 是一个针对 NVIDIA Blackwell GPU 优化的本地推理引擎，支持多个大语言模型，为使用这些模型的开发者提供了便利。</p>
+  <p class="why">解决了大语言模型推理计算资源有限的问题，支持多 GPU 及系统 RAM 的有效利用。 — 此项目能显著提高大语言模型的推理效率，尤其在硬件资源紧张的环境中，具有重要应用价值和创新意义。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/WhiteTowerAI/ohmygame">WhiteTowerAI/ohmygame</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/游戏开发 · TypeScript
+    · +282 today · 5653 stars</div>
+  <p>OhMyGame 是一款开源游戏平台，整合了 AI 设计、编码和游戏开发功能，允许用户创建和发布游戏。</p>
+  <p class="why">简化了游戏开发过程，利用 AI 自动生成设计、代码和资产，适合个人开发者和小团队。 — 提供了集成化的开发环境，能够显著提高游戏开发的效率，尤其对独立开发者而言极具吸引力。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/Hao0321/Editkin">Hao0321/Editkin</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/视频编辑工具 · TypeScript
+    · +269 today · 1248 stars</div>
+  <p>Editkin 是一款本地优先的视频编辑器，采用可编辑的时间轴和结构化的 AI 命令，具有开放源代码的特点。</p>
+  <p class="why">解决了视频编辑过程中的自动化与智能化问题，尤其是通过 AI 进行编辑决策，从而提高了效率和创作的便利性。 — 该项目结合本地优先与 AI 技术，创新性地提供了新的视频编辑体验，尤其对视频创作者具有一定的颠覆性潜力。虽然仍在早期阶段，但其独特的功能和思路值得关注。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/ethanplusai/sellbird">ethanplusai/sellbird</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/自动化销售 · Python
+    · +242 today · 8788 stars</div>
+  <p>Sellbird 是一款开源的外展平台，基于 AI 代理，能够自动化地寻找销量潜在客户并发送个性化的冷邮件。</p>
+  <p class="why">解决了在销售过程中寻找合适客户和发送有效邮件的效率问题，同时通过自动化设置减少了手动工作量。 — 该项目利用 AI 技术提高了销售效率，能够在市场上产生深远影响，适合拓展销售渠道，具有潜在的颠覆性。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/Vincentwei1021/video-shotcraft">Vincentwei1021/video-shotcraft</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/视频生成 · TypeScript
+    · +218 today · 25417 stars</div>
+  <p>该项目是一个基于人工智能的产品宣传视频制作工具，利用Claude Code和Codex进行自动化视频拍摄和编辑。</p>
+  <p class="why">解决了产品宣传视频制作的复杂问题，简化了从脚本到成片的整个流程。 — 该项目通过先进的AI技术实现了自动化视频制作，降低了视频制作的门槛，具有广阔的应用前景，尤其在广告和市场推广领域。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/Jakeschincariol/instagram-agent-skill">Jakeschincariol/instagram-agent-skill</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">社交媒体工具 · Python
+    · +185 today · 12426 stars</div>
+  <p>本项目提供了一系列工具，用于优化和管理Instagram账户的运营，适合内容创作者和社交媒体经理。</p>
+  <p class="why">通过一系列自动化技能，帮助用户有效地创作、发布Instagram内容，提高内容的成功率和受欢迎度。 — 项目提供多种实用功能，通过自动化提升社交媒体内容创作的效率，尤其在当今社交媒体营销日益重要的背景下，具备较高的应用价值和创新性。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/usestrix/strix">usestrix/strix</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">安全工具/渗透测试 · Python
+    · +182 today · 79401 stars</div>
+  <p>Strix是一个开源的AI渗透测试工具，旨在自动发现和修复应用程序漏洞，提升安全测试效率。</p>
+  <p class="why">帮助开发者和安全团队快速识别和验证应用中的安全漏洞，提升应用程序的安全性。 — 该工具利用人工智能实现自动化渗透测试，具有潜在的颠覆性，能够改变传统的安全测试方式，尤其适合CI/CD环境下的持续集成。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/debpalash/VoiceStudio">debpalash/VoiceStudio</a>
+    <span class="sig" role="img" aria-label="关注度 3/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/前端
+    · +736 today · 124293 stars</div>
+  <p>VoiceStudio 是一个受到广泛关注的项目，尽管没有提供具体的描述和主题信息。</p>
+  <p class="why">该项目可能旨在解决语音处理或音频相关任务，提供创新或便捷的工具。 — 项目受到较高的关注度（今日 star +736，总 star 124293），但缺乏具体功能和描述，使得其潜在价值难以评估。</p>
+</article>
+
+<footer class="site">tracked by <a href="https://github.com/DawnZYC/trend-radar">trend-radar</a></footer>
+</div></body></html>
