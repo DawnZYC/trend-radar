@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trend Radar · 2026-12-14</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --paper: #ECF1F2; --grid: rgba(23, 62, 71, .10); --card: rgba(255, 255, 255, .75);
+  --ink: #10282E; --dim: #5C7379; --line: #C8D7DB;
+  --blip: #177A5B; --surge: #D14E0C;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--ink); background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  font-family: "IBM Plex Sans", -apple-system, sans-serif;
+  line-height: 1.65;
+}
+.wrap { max-width: 760px; margin: 0 auto; padding: 48px 20px 72px; }
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--blip); outline-offset: 3px; }
+header.site { display: flex; align-items: center; gap: 20px; margin-bottom: 8px; }
+.dial { flex: none; width: 62px; height: 62px; border-radius: 50%;
+  border: 1.5px solid var(--ink); position: relative; overflow: hidden;
+  background:
+    repeating-radial-gradient(circle at 50% 50%, transparent 0 9px, var(--grid) 9px 10px),
+    var(--paper); }
+.dial::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(23,122,91,.5), transparent 80deg);
+  animation: sweep 5s linear infinite; }
+@keyframes sweep { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .dial::after { animation: none; } }
+.masthead h1 { margin: 0; font-family: "Saira Condensed", sans-serif;
+  font-weight: 600; font-size: 40px; letter-spacing: .14em; text-transform: uppercase; }
+.masthead .eyebrow { font-family: "IBM Plex Mono", monospace; font-size: 12px;
+  letter-spacing: .18em; color: var(--dim); text-transform: uppercase; }
+.rule { border: 0; border-top: 1.5px solid var(--ink); margin: 22px 0 0; }
+.rule + .sub { display: flex; justify-content: space-between; gap: 12px;
+  font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--dim);
+  padding-top: 6px; margin-bottom: 40px; flex-wrap: wrap; }
+.mono { font-family: "IBM Plex Mono", monospace; }
+footer.site { margin-top: 56px; font-family: "IBM Plex Mono", monospace;
+  font-size: 12px; color: var(--dim); }
+footer.site a { color: var(--dim); }
+
+.back { font-family: "IBM Plex Mono", monospace; font-size: 13px;
+  text-decoration: none; color: var(--dim); }
+.back:hover { color: var(--ink); }
+header.site { margin-top: 18px; }
+.overview { border-left: 3px solid var(--ink); background: var(--card);
+  padding: 18px 22px; margin: 0 0 36px; }
+.overview .tag { font-family: "IBM Plex Mono", monospace; font-size: 11px;
+  letter-spacing: .18em; color: var(--dim); display: block; margin-bottom: 8px; }
+.card { background: var(--card); border: 1px solid var(--line); padding: 18px 22px;
+  margin-bottom: 14px; }
+.card .head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.card .name { font-family: "IBM Plex Mono", monospace; font-weight: 500;
+  font-size: 16px; text-decoration: none; }
+.card .name:hover { color: var(--blip); }
+.sig { display: inline-flex; gap: 3px; align-items: baseline; }
+.sig i { width: 5px; border-radius: 1px; background: var(--line); }
+.sig i.on { background: var(--blip); }
+.sig i:nth-child(1) { height: 6px; } .sig i:nth-child(2) { height: 9px; }
+.sig i:nth-child(3) { height: 12px; } .sig i:nth-child(4) { height: 15px; }
+.sig i:nth-child(5) { height: 18px; }
+.badge { font-family: "IBM Plex Mono", monospace; font-size: 11px;
+  letter-spacing: .1em; color: #fff; background: var(--surge);
+  padding: 2px 7px; border-radius: 2px; }
+.meta { font-family: "IBM Plex Mono", monospace; font-size: 12px;
+  color: var(--dim); margin: 6px 0 10px; }
+.card p { margin: 6px 0; }
+.card .why { color: var(--dim); font-size: 14px; }
+</style></head>
+<body><div class="wrap">
+<a class="back" href="index.html">&larr; SCAN LOG</a>
+<header class="site">
+  <div class="dial" aria-hidden="true"></div>
+  <div class="masthead">
+    <div class="eyebrow">scan report · 25 signals</div>
+    <h1>2026-12-14</h1>
+  </div>
+</header>
+<hr class="rule">
+<div class="sub"><span>TREND RADAR</span><span>github trending · ai digest</span></div>
+<div class="overview"><span class="tag">OVERVIEW</span>今天的技术趋势在于人工智能及其应用的广泛扩展，尤其是在视频编辑、自动化测试和安全领域。值得关注的项目有：HyperFrames，它是一款开源的AI视频编辑器，显著简化了视频制作流程，并集成了先进的AI功能，适合个人和团队使用；ARTEX，一个自托管的渗透测试平台，借助AI自动化优化安全测试，提升了效率和准确性，非常适合追求高安全性的场景；Wan2.2，是一款聚焦于高效视频生成的大规模模型，采用了突破性的技术架构，大幅提高生成效果，具备广泛的应用潜力。今天的更新展示了技术如何进一步与日常工作和创作流程紧密结合，创造出更多可能性。</div>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/heygen-com/hyperframes">heygen-com/hyperframes</a>
+    <span class="sig" role="img" aria-label="关注度 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+    
+  </div>
+  <div class="meta">AI/前端/视频编辑 · TypeScript
+    · +2731 today · 102436 stars</div>
+  <p>HyperFrames 是一款开源的 AI 视频编辑器，允许用户创建、编辑和重制视频。</p>
+  <p class="why">该项目解决了视频编辑的复杂性，使得用户可以更加简单地通过编写 HTML 来创建和编辑视频，同时利用 AI 技术增强视频制作的效率和灵活性。 — 该项目具有突破性，能够大幅改变个人和团队的视频制作方式，并集成了先进的 AI 技术。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/BaaRai/ARTEX">BaaRai/ARTEX</a>
+    <span class="sig" role="img" aria-label="关注度 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+    
+  </div>
+  <div class="meta">安全 · Go
+    · +1090 today · 40866 stars</div>
+  <p>ARTEX 是一个自托管的自主渗透测试平台，利用 AI 技术优化安全测试流程，具备高效的结果追踪和证据支持。</p>
+  <p class="why">解决了传统渗透测试中人工操作繁琐的问题，实现了自动化、安全性保障及结果可追溯。 — 该项目通过引入自主智能体进行渗透测试，显著提升了测试效率和准确性，非常适合需求快速且安全性要求高的场景。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/Wan-Video/Wan2.2">Wan-Video/Wan2.2</a>
+    <span class="sig" role="img" aria-label="关注度 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+    
+  </div>
+  <div class="meta">AI/视频生成 · Python
+    · +118 today · 19846 stars</div>
+  <p>Wan2.2是一个先进的大规模视频生成模型项目，聚焦于高效的生成能力和影院级美学。</p>
+  <p class="why">解决了视频生成中的计算效率与美学控制问题；适用于工业和学术场景。 — 项目具备突破性的技术架构MoE，提升了生成模型的效率和效果，具有广泛的应用潜力。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/google/artemis">google/artemis</a>
+    <span class="sig" role="img" aria-label="关注度 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+    
+  </div>
+  <div class="meta">AI/自动化工具/Android · Python
+    · +109 today · 19044 stars</div>
+  <p>ARTEMIS是一款将自然语言指令转化为可靠Android自动化测试的工具，具备高成功率和多种AI助手集成。</p>
+  <p class="why">解决了Android自动化测试工作流程中的复杂性和效率问题，使得用户能够通过自然语言实现高效的测试执行和结果收集。 — 该项目通过自然语言处理与Android自动化测试的结合，极大地简化了测试操作，具有改变开发和测试工作方式的潜力，值得深度关注。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/google-research/timesfm">google-research/timesfm</a>
+    <span class="sig" role="img" aria-label="关注度 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+    
+  </div>
+  <div class="meta">AI/基础设施 · Python
+    · +69 today · 36331 stars</div>
+  <p>TimesFM 是一个用于时间序列预测的基准模型，具有强大的多变量预测能力及优异的性能表现。</p>
+  <p class="why">为时间序列预测提供了一个高效的预训练基础模型，解决了传统模型在多变量和动态协变量处理上的限制。 — 作为谷歌研究开发的前沿模型，TimesFM 通过其先进的零-shot 学习能力和卓越的基准表现，可能改变时间序列预测的工作方式，是一项突破性的技术。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/spin311/epic-free-games-claim">spin311/epic-free-games-claim</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">前端/浏览器扩展 · TypeScript
+    · +374 today · 1655 stars</div>
+  <p>这是一个浏览器扩展，旨在自动索取各大游戏平台的免费游戏，具有一定的实用性和创新性，对玩家尤其有吸引力。</p>
+  <p class="why">解决了玩家手动索取免费游戏的繁琐过程，提升了游戏获取的便捷性。 — 项目在自动化获取免费游戏方面展现了较强的实用性，对于热衷于游戏的用户具有实际的价值，尤其是通过多个平台的整合提高了便利性，值得关注和使用。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/tashfeenahmed/freellmapi">tashfeenahmed/freellmapi</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">前端/AI · TypeScript
+    · +366 today · 65364 stars</div>
+  <p>FreeLLMAPI 是一个汇聚多个免费大语言模型（LLM）提供者的开放 API，支持自动路由和故障转移，支持个人实验和使用。</p>
+  <p class="why">解决了用户在使用多个 LLM 服务时的接口不统一和调用复杂性的问题，使得开发者能够更简单、高效地利用多个免费的 LLM 资源。 — 该项目通过集成多种 LLM 来源，能大大提高开发者的使用效率，是一个值得关注的工具，有潜力改变部分开发流程。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/weave-os/router">weave-os/router</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">前端/中间件/人工智能 · Go
+    · +293 today · 6465 stars</div>
+  <p>Weave Router 是一个高效的代理路由器，通过智能分类器在 API 请求中选择最佳模型，显著降低了成本，为开发者提供了灵活性。</p>
+  <p class="why">简化了多模型选择的复杂性，降低了使用成本，优化了开发者的工作流程。 — 该项目凭借其成本效益和快速响应能力，有潜力在开发者工具领域引领变革，值得关注。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/CopilotKit/OpenBot">CopilotKit/OpenBot</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/开发工具 · TypeScript
+    · +283 today · 15745 stars</div>
+  <p>OpenBot 是一个开放且可自托管的 AI 助手平台，支持完全定制化，并能与各种模型和工具集成。</p>
+  <p class="why">提供了一种可替代市面上封闭式 AI 机器人（如 Copilot）的解决方案，使用户能够完全控制自己的基础设施和 AI 助手。 — 该项目允许企业用户自托管和定制自己的 AI 解决方案，具有较高的灵活性和控制力，有潜力改变现有 AI 助手的使用模式。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/VectifyAI/PageIndex">VectifyAI/PageIndex</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/检索增强生成 · Python
+    · +245 today · 41260 stars</div>
+  <p>PageIndex项目致力于提供无向量数据库、基于推理的文档索引服务，特别适用于复杂文档的快速检索与分析。</p>
+  <p class="why">解决了长文档检索准确性低的问题，并降低了传统OCR的使用，提升了效率与准确性。 — 项目在文档信息检索领域提供了一种新颖的解决方案，能够显著提升复杂文档的处理效率，具有较强的市场应用潜力。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/AlexsJones/llmfit">AlexsJones/llmfit</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">前端/AI/开源工具 · Rust
+    · +202 today · 40475 stars</div>
+  <p>llmfit是一个自动化工具，旨在帮助开发者找到适合其硬件运行的大语言模型，并提供集群模式以优化资源使用。</p>
+  <p class="why">解决了用户硬件与大语言模型配置不匹配的问题，提供了自动推荐和性能基准的能力。 — 该项目通过优化LLM的运行效率和硬件利用率，有潜力显著提升开发效率，值得关注。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/AgnesAI-Labs/agnes-harness">AgnesAI-Labs/agnes-harness</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">前端/开发工具 · TypeScript
+    · +149 today · 4402 stars</div>
+  <p>AgnesAI-Labs 的 Agnes Harness 是一个可插拔的前端工程代理工具，旨在将 AI 技术整合到真实工作流中，是一个具备实用性的平台。</p>
+  <p class="why">Agnes Harness 解决了将 AI 部署到真实业务流程中的问题，允许用户根据特定需求自定义插件，提升了工作效率和系统信任度。 — 该项目若能实现其预期目标，将在企业环境中大幅度提升 AI 工具的实际应用效果，具备改变工作方式的潜力。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/abhinavxd/libredesk">abhinavxd/libredesk</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">客户支持软件 · Go
+    · +134 today · 4529 stars</div>
+  <p>LibreDesk 是一款开放源代码、自托管的客户支持软件，提供了轻量级的解决方案，有效集成多个沟通渠道，适合各类企业使用。</p>
+  <p class="why">解决了企业在客户支持和服务方面的组织和效率问题，通过集成多渠道沟通（如电子邮件、实时聊天和WhatsApp），提升了客户支持体验和响应速度。 — 作为一款自托管的客户支持系统，LibreDesk 给企业提供了灵活的解决方案，尤其是在隐私保护日益重要的今天，用户倾向于使用开源和自托管的产品。其功能丰富，包含AI助手和自动化工具，能有效提升客服效率，值得关注。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/netease-youdao/LobsterAI">netease-youdao/LobsterAI</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/开发工具/桌面应用 · TypeScript
+    · +112 today · 6694 stars</div>
+  <p>LobsterAI 是一个开源的、本地优先的桌面 AI 助手，能够在多个平台上执行实际工作，具有强大的文件处理能力和多代理支持，并可通过多种即时通讯工具进行控制。</p>
+  <p class="why">LobsterAI 解决了传统 AI 助手无法完成实际工作的局限性，提供了强大的本地文件处理与自动化功能，极大提高了工作效率。 — 该项目整合了多种功能，使得用户可以真正与 AI 助手进行协作，而不仅仅是对话生成，具有潜在的变革性。多平台支持和灵活的权限设置进一步增强了其适用性和控制力。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2">PathOfBuildingCommunity/PathOfBuilding-PoE2</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">开发工具 · Lua
+    · +108 today · 2262 stars</div>
+  <p>Path of Building 2 是为《Path of Exile 2》设计的离线角色构建规划工具，提供了全面的攻防计算和规划功能。</p>
+  <p class="why">解决了玩家在《Path of Exile 2》中进行角色构建和技能规划的复杂性，使其能够快速计算角色的各种属性和技能效果。 — 该项目为热门在线游戏提供了极具实用价值的工具，提升了玩家的游戏体验，具有广泛的用户基础和应用潜力。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/can1357/oh-my-pi">can1357/oh-my-pi</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/开发工具 · TypeScript
+    · +86 today · 41118 stars</div>
+  <p>一个强大的编码助手，集成了多种功能，提供了极大的便利性和实用性。</p>
+  <p class="why">解决开发者在编码时的高效协作和助手问题，提升编码效率与体验。 — 项目集成了丰富的工具与服务，适合开发者使用，但可能尚未达到改变工作方式的程度。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/KeygraphHQ/shannon">KeygraphHQ/shannon</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">安全 / 渗透测试工具 · TypeScript
+    · +83 today · 53728 stars</div>
+  <p>Shannon是一个为Web应用程序和API设计的AI渗透测试工具，旨在自动化识别和验证漏洞。</p>
+  <p class="why">通过自动化渗透测试，Shannon可以在代码进入生产环境之前识别并利用安全漏洞，从而帮助开发者和安全团队节省时间并提升安全性。 — Shannon利用AI技术提升渗透测试的效率和准确性，虽不是全面替代人工测试者，但在快速和初步安全评估中具有显著价值，适合现代CI/CD流程，实现DevSecOps的理念。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/langchain-ai/langgraph">langchain-ai/langgraph</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/开发工具/基础设施 · Python
+    · +81 today · 46303 stars</div>
+  <p>LangGraph 是一个低级别的编排框架，旨在构建和管理长时间运行的、有状态的代理系统。</p>
+  <p class="why">解决构建持久、状态管理的智能代理的问题，提供了可扩展和自动恢复的执行环境。 — 提供了先进的持久性执行和状态管理功能，符合当前 AI 代理的需求，适合有复杂工作流的企业应用，值得关注。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/ComposioHQ/awesome-claude-skills">ComposioHQ/awesome-claude-skills</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/开发工具 · Python
+    · +74 today · 81611 stars</div>
+  <p>该项目汇集了大量的Claude技能及工具，以增强人工智能工作流程的定制化，特别是在自动化和生产力提升方面。</p>
+  <p class="why">解决了如何有效整合和使用Claude AI技能以提升工作效率的问题。提供了一个平台，帮助开发者轻松连接多个应用并实现自动化操作。 — 该项目不仅涉及多个领域和技术，也提供了实用的解决方案，能够显著提高工作效率和自动化程度，具有广泛应用的潜力。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/Kruk2/jasna">Kruk2/jasna</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">前端/图像处理/视频修复工具 · Python
+    · +72 today · 6535 stars</div>
+  <p>Jasna 是一款利用 GPU 技术进行视频和图像修复的工具，具有一定的专业性和技术门槛。</p>
+  <p class="why">解决了视频和图片马赛克修复的问题，提供了GPU加速的修复方案。 — 该项目专注于视频修复，在专业领域内具备较强的实用性，尤其对需要高质量图像处理的用户来说，它可能会在工作方式上带来显著改变。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/antoniaci/blackbird">antoniaci/blackbird</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">网络安全/OSINT · Python
+    · +67 today · 11130 stars</div>
+  <p>Blackbird 是一款强大的 OSINT 工具，通过用户和邮件搜索社交网络，结合 AI 技术提供用户分析。</p>
+  <p class="why">解决了用户在社交平台上进行身份调查的效率问题，以及利用 AI 技术降低假阳性率和提供更准确的用户画像。 — 该项目利用 AI 和社交媒体分析，实际应用广泛，并能有效提高网络安全领域的侦查能力，具备较高的创新性和实用价值。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/Crosstalk-Solutions/project-nomad">Crosstalk-Solutions/project-nomad</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">教育/知识管理 · TypeScript
+    · +66 today · 45504 stars</div>
+  <p>Project NOMAD 提供了一个脱机知识与教育服务器，适合需要持续访问学习资源但不依赖互联网的用户。</p>
+  <p class="why">满足了在没有网络情况下获取教育资源和知识的需求，提升了信息获取的独立性与可及性。 — 项目结合了脱机访问和本地AI技术，能显著改变用户的学习和知识获取方式，在特定环境下具有重要意义。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/Prism-Shadow/penguin-harness">Prism-Shadow/penguin-harness</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/开发工具 · TypeScript
+    · +61 today · 3886 stars</div>
+  <p>PenguinHarness 是一个自演变的操作系统，旨在以低成本提供代理应用的基础架构。</p>
+  <p class="why">解决了开发低成本、灵活的代理应用的问题，为自动化和智能系统的开发提供了新思路。 — 该项目结合了自演变技术和低开发成本，具有较大的创新潜力，可能会显著改变智能代理应用的开发方式。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/twobirdsfly/Hentai-Park">twobirdsfly/Hentai-Park</a>
+    <span class="sig" role="img" aria-label="关注度 3/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">成人内容聚合客户端 · TypeScript
+    · +1646 today · 13662 stars</div>
+  <p>一个功能丰富的跨平台成人内容聚合客户端，提供多种媒体资源的体验，强调隐私保护与用户体验。</p>
+  <p class="why">满足用户对多样化成人内容的聚合搜索与管理需求，提供便捷的在线与离线访问方案。 — 虽然该项目满足了特定用户群体的需求，且功能齐全，但其市场影响力限于特定圈子，较难被广泛应用或接受。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/openai/skills">openai/skills</a>
+    <span class="sig" role="img" aria-label="关注度 1/5"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/开发工具 · Python
+    · +99 today · 29621 stars</div>
+  <p>该项目已被弃用，建议用户转向新的 OpenAI 插件库。</p>
+  <p class="why">项目旨在为 Codex 提供技能目录，但由于被弃用，用户应使用新的插件示例来满足需求。 — 虽然项目在 AI 技术领域内具备一定的历史背景，但其已被标记为弃用，实际价值与影响大幅降低，仅适合关注其演变过程。</p>
+</article>
+
+<footer class="site">tracked by <a href="https://github.com/DawnZYC/trend-radar">trend-radar</a></footer>
+</div></body></html>
