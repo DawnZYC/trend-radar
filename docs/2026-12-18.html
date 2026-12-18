@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trend Radar · 2026-12-18</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --paper: #ECF1F2; --grid: rgba(23, 62, 71, .10); --card: rgba(255, 255, 255, .75);
+  --ink: #10282E; --dim: #5C7379; --line: #C8D7DB;
+  --blip: #177A5B; --surge: #D14E0C;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--ink); background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  font-family: "IBM Plex Sans", -apple-system, sans-serif;
+  line-height: 1.65;
+}
+.wrap { max-width: 760px; margin: 0 auto; padding: 48px 20px 72px; }
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--blip); outline-offset: 3px; }
+header.site { display: flex; align-items: center; gap: 20px; margin-bottom: 8px; }
+.dial { flex: none; width: 62px; height: 62px; border-radius: 50%;
+  border: 1.5px solid var(--ink); position: relative; overflow: hidden;
+  background:
+    repeating-radial-gradient(circle at 50% 50%, transparent 0 9px, var(--grid) 9px 10px),
+    var(--paper); }
+.dial::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(23,122,91,.5), transparent 80deg);
+  animation: sweep 5s linear infinite; }
+@keyframes sweep { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .dial::after { animation: none; } }
+.masthead h1 { margin: 0; font-family: "Saira Condensed", sans-serif;
+  font-weight: 600; font-size: 40px; letter-spacing: .14em; text-transform: uppercase; }
+.masthead .eyebrow { font-family: "IBM Plex Mono", monospace; font-size: 12px;
+  letter-spacing: .18em; color: var(--dim); text-transform: uppercase; }
+.rule { border: 0; border-top: 1.5px solid var(--ink); margin: 22px 0 0; }
+.rule + .sub { display: flex; justify-content: space-between; gap: 12px;
+  font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--dim);
+  padding-top: 6px; margin-bottom: 40px; flex-wrap: wrap; }
+.mono { font-family: "IBM Plex Mono", monospace; }
+footer.site { margin-top: 56px; font-family: "IBM Plex Mono", monospace;
+  font-size: 12px; color: var(--dim); }
+footer.site a { color: var(--dim); }
+
+.back { font-family: "IBM Plex Mono", monospace; font-size: 13px;
+  text-decoration: none; color: var(--dim); }
+.back:hover { color: var(--ink); }
+header.site { margin-top: 18px; }
+.overview { border-left: 3px solid var(--ink); background: var(--card);
+  padding: 18px 22px; margin: 0 0 36px; }
+.overview .tag { font-family: "IBM Plex Mono", monospace; font-size: 11px;
+  letter-spacing: .18em; color: var(--dim); display: block; margin-bottom: 8px; }
+.card { background: var(--card); border: 1px solid var(--line); padding: 18px 22px;
+  margin-bottom: 14px; }
+.card .head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.card .name { font-family: "IBM Plex Mono", monospace; font-weight: 500;
+  font-size: 16px; text-decoration: none; }
+.card .name:hover { color: var(--blip); }
+.sig { display: inline-flex; gap: 3px; align-items: baseline; }
+.sig i { width: 5px; border-radius: 1px; background: var(--line); }
+.sig i.on { background: var(--blip); }
+.sig i:nth-child(1) { height: 6px; } .sig i:nth-child(2) { height: 9px; }
+.sig i:nth-child(3) { height: 12px; } .sig i:nth-child(4) { height: 15px; }
+.sig i:nth-child(5) { height: 18px; }
+.badge { font-family: "IBM Plex Mono", monospace; font-size: 11px;
+  letter-spacing: .1em; color: #fff; background: var(--surge);
+  padding: 2px 7px; border-radius: 2px; }
+.meta { font-family: "IBM Plex Mono", monospace; font-size: 12px;
+  color: var(--dim); margin: 6px 0 10px; }
+.card p { margin: 6px 0; }
+.card .why { color: var(--dim); font-size: 14px; }
+</style></head>
+<body><div class="wrap">
+<a class="back" href="index.html">&larr; SCAN LOG</a>
+<header class="site">
+  <div class="dial" aria-hidden="true"></div>
+  <div class="masthead">
+    <div class="eyebrow">scan report · 25 signals</div>
+    <h1>2026-12-18</h1>
+  </div>
+</header>
+<hr class="rule">
+<div class="sub"><span>TREND RADAR</span><span>github trending · ai digest</span></div>
+<div class="overview"><span class="tag">OVERVIEW</span>今天的 GitHub Trending 项目展示了多个领域的创新，特别是在开发工具和安全性方面引领了新的技术趋势。其中，REA 值得关注，它作为一种反向工程工具，极大地提高了开发者对旧应用功能的理解和重新利用的效率。安全领域中，Trivy 是一款全面的安全扫描器，能够有效检测容器和代码库中的漏洞，增强了 DevSecOps 流程的安全性。此外，openpilot 的自动驾驶技术显示出在智能交通领域的巨大应用潜力，有助于提升驾驶安全性与便利性。 Overall，这些项目不仅有助于行业的发展，也可能改变传统工作方式。</div>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/morluto/rea">morluto/rea</a>
+    <span class="sig" role="img" aria-label="关注度 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+    
+  </div>
+  <div class="meta">开发工具/反向工程 · TypeScript
+    · +1215 today · 502948 stars</div>
+  <p>REA 提供了一种反向工程工具，帮助开发者理解应用特性并生成相应的代码。</p>
+  <p class="why">解决了开发者对现有应用功能理解不足的问题，能快速获取功能实现细节并应用到自己的项目中。 — 该项目在反向工程领域具有创新性，能够显著提高开发者的工作效率，可能改变开发者的工作方式。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/aquasecurity/trivy">aquasecurity/trivy</a>
+    <span class="sig" role="img" aria-label="关注度 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+    
+  </div>
+  <div class="meta">安全工具/漏洞检测 · Go
+    · +369 today · 40816 stars</div>
+  <p>Trivy 是一款全面且灵活的安全扫描器，能够检测容器、Kubernetes 和代码库中的漏洞与错误配置等问题。</p>
+  <p class="why">Trivy 解决了云原生环境中的安全漏洞和配置错误问题，为开发者和安全团队提供了一种简单高效的检测与管理手段。 — Trivy 提供了广泛的扫描能力和多种集成方式，能够显著提高 DevSecOps 流程中的安全性，是一个可能改变工作方式的突破性项目。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/commaai/openpilot">commaai/openpilot</a>
+    <span class="sig" role="img" aria-label="关注度 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+    
+  </div>
+  <div class="meta">前端/安全/AI · Python
+    · +218 today · 65353 stars</div>
+  <p>openpilot 是一个为机器人操作系统，特别是为增强驾驶辅助系统而设计，支持超过 300 种车型，具有大规模应用潜力。</p>
+  <p class="why">提升传统汽车的自动化程度，增强驾驶安全性与便利性。 — 该项目在自动驾驶和驾驶辅助领域中具有显著的创新性和实用性，有潜力改变用户的出行方式，助力智能交通的发展。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/elder-plinius/T3MP3ST">elder-plinius/T3MP3ST</a>
+    <span class="sig" role="img" aria-label="关注度 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+    
+  </div>
+  <div class="meta">安全相关 · TypeScript
+    · +92 today · 7386 stars</div>
+  <p>一个革命性的自主红队平台，利用 AI 编码代理进行攻击安全测试。</p>
+  <p class="why">解决了红队工具需要依赖 API 或云服务的限制，通过自托管的方式实现无钥匙攻击；提升了渗透测试的效率和可靠性。 — 该项目不仅提高了渗透测试的自动化水平，还通过确保可重现性和无钥匙基础设施，极大地降低了使用门槛，可能会改变安全领域的工作方式。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/Wan-Video/Wan2.1">Wan-Video/Wan2.1</a>
+    <span class="sig" role="img" aria-label="关注度 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+    
+  </div>
+  <div class="meta">AI/视频生成 · Python
+    · +51 today · 17724 stars</div>
+  <p>Wan2.1 是一个开源视频生成模型，具备多种视频生成和编辑任务的能力，性能领先于现有模型。</p>
+  <p class="why">解决了视频生成过程中的高效性、兼容性和多功能性问题，适用于各类用户和设备。 — 该项目推动了视频生成领域的前沿技术，为创作者和开发者提供了强大的工具，具有重要的实践价值和广泛的应用前景。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/mermaid-js/mermaid">mermaid-js/mermaid</a>
+    <span class="sig" role="img" aria-label="关注度 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+    
+  </div>
+  <div class="meta">文档生成/可视化工具 · TypeScript
+    · +43 today · 91560 stars</div>
+  <p>Mermaid 是一个强大的图表生成工具，支持从文本生成各种类型的图表，方便文档撰写和数据可视化。</p>
+  <p class="why">简化了图表和流程图的创建，特别是在技术文档和项目管理中。 — 项目使用文本语法生成图表，极大提升了文档的可读性和自动化能力，具有广泛的应用潜力。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/shanraisshan/claude-code-best-practice">shanraisshan/claude-code-best-practice</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/开发工具 · HTML
+    · +1265 today · 72546 stars</div>
+  <p>该项目旨在通过最佳实践指导开发者使用Claude AI技术，促进其在编程和工程领域的应用。</p>
+  <p class="why">解决了开发者在使用Claude AI时面临的最佳实践问题，推动了Agent工作流的应用。 — 该项目通过系统化的最佳实践指导和社区支持，有可能对AI开发和编码方式造成显著影响，值得关注。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/Leonxlnx/cinetic">Leonxlnx/cinetic</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">前端/基础设施/设计工具 · TypeScript
+    · +812 today · 3037 stars</div>
+  <p>Cinetic 是一个用于创建宣传影片和动态设计的工具，集成于编码代理中，提供动画、剪辑、音乐和导出等功能。</p>
+  <p class="why">简化了编码代理生成动态视觉内容的过程，减少了手动创作的复杂性。它可以帮助开发者快速制作视频介绍、功能演示等内容。 — Cinetic 在动态图形和视频创作的自动化方面有着较大的潜力，能有效提高工作效率，对相关领域的开发者和设计师具有重要意义。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/Zaneris/passenger">Zaneris/passenger</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">开发工具/IDE · C#
+    · +386 today · 2158 stars</div>
+  <p>Passenger 是一款功能全面且免费的 C# 和 .NET IDE，具备强大的调试、分析与数据库工具，开源且支持多平台。</p>
+  <p class="why">解决了 C# 和 .NET 开发中对于调试、性能分析及数据库交互的需求，提供了集成的热重载功能以提升开发效率。 — 它融合了传统上需要付费的功能为一体，以开源的形式提供，能够极大地提升开发者的工作流程和效率，适合广泛场景。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/gofiber/fiber">gofiber/fiber</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">开发框架 · Go
+    · +385 today · 40982 stars</div>
+  <p>Go语言的高性能Web框架，受到Express的启发，旨在简化快速开发。</p>
+  <p class="why">提供了一种高效且灵活的方式来构建Web应用程序，解决了性能问题。 — 具备高性能和低内存分配的特点，这在现代Web开发中至关重要，适合需要处理高并发请求的场景。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/jamwithai/production-agentic-rag-course">jamwithai/production-agentic-rag-course</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/教育/技术栈 · Python
+    · +374 today · 11151 stars</div>
+  <p>该项目旨在创建一个现代化的生产级 RAG 系统，通过动手实践帮助学习者掌握人工智能工程领域的热门技能。</p>
+  <p class="why">通过系统化课程教授如何构建基于检索增强生成（RAG）技术的研究助手，提高研究效率和学术论文获取能力。 — 项目提供了一种系统化的学习方法，涵盖从基础到先进的 RAG 系统实践，符合当前 AI 工程的需求，具有较高的实用价值和实践意义。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/clash-verge-rev/clash-verge-rev">clash-verge-rev/clash-verge-rev</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">前端 · TypeScript
+    · +322 today · 165451 stars</div>
+  <p>这是一个基于Tauri的现代GUI客户端，旨在提供定制化的代理体验，支持Windows、macOS和Linux。</p>
+  <p class="why">解决了使用传统Clash客户端的复杂性，提供了更友好的用户界面和跨平台支持。 — 该项目通过提供简化的图形用户界面而不是命令行界面，提升了用户体验，尤其对于需要代理服务的用户，可能会显著改变他们的使用方式。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/yikart/AiToEarn">yikart/AiToEarn</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">内容生成与营销工具 · TypeScript
+    · +321 today · 29930 stars</div>
+  <p>AiToEarn是一个集成AI的内容变现平台，旨在帮助创作者和企业自动化内容的创建与分发。</p>
+  <p class="why">解决了内容创作者在多个平台上内容发布及变现的时间成本问题，并提升了内容创作的效率。 — 该项目通过AI技术实现内容的自动化生产和多渠道发布，适应了当前内容营销的趋势，潜力巨大，能够明显改变内容创作者的工作模式。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/truefoundry/trueforge">truefoundry/trueforge</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">人工智能/开发工具 · TypeScript
+    · +279 today · 7234 stars</div>
+  <p>TrueForge 是一个开源代理执行工具，旨在将大型语言模型转变为可用的工作代理。</p>
+  <p class="why">解决了将 LLM 转化为实用代理的问题，并提供了一整套执行和技能管理的解决方案。 — 该项目有潜力大幅提升 LLM 的实用性和灵活性，能够为开发团队提供强大的支持，但在广泛应用上还有待观察。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/google-gemini/gemini-skills">google-gemini/gemini-skills</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/开发工具 · Python
+    · +265 today · 5983 stars</div>
+  <p>Gemini API技能库为开发者提供了一系列增强技能，提升了语言模型在快速变化环境中的适应能力。</p>
+  <p class="why">解决了语言模型因知识固定而带来的知识缺口问题，提升了API代码生成的准确性。 — 该项目通过提供一套技能增强功能，使语言模型更好适应快速变化的开发环境，有显著的实用价值和应用潜力。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/CodeWithCJ/SparkyFitness">CodeWithCJ/SparkyFitness</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">健康 &amp; 健身应用 · TypeScript
+    · +151 today · 7421 stars</div>
+  <p>SparkyFitness 是一个自我托管的健康与健身跟踪平台，强调隐私保护，旨在为家庭用户提供一个综合的健康管理解决方案。</p>
+  <p class="why">解决了用户对数据隐私的担忧，以及多种健康数据整合和追踪的需求。 — 项目具有创新性，提供了隐私第一的替代方案，并结合了多种健康追踪功能，能够影响用户的健康管理方式。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/sqfcyily/deva">sqfcyily/deva</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/对话式助手 · TypeScript
+    · +84 today · 2423 stars</div>
+  <p>Deva 是一款创新的桌面 AI 助手，通过对话形式实现团队协作与任务管理。</p>
+  <p class="why">简化了项目管理和团队协作的流程，使得多个角色能够在对话中高效协同工作。 — Deva 将 AI 助手的功能进行深入整合，并通过自然语言接口降低了使用门槛，具有广泛的应用潜力。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/anthropics/knowledge-work-plugins">anthropics/knowledge-work-plugins</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/开发工具/企业应用 · Python
+    · +78 today · 38385 stars</div>
+  <p>该项目旨在为知识工作者提供定制化的插件，以提升在Claude Cowork中的工作效率，尤其在任务管理、销售、客户支持等领域。</p>
+  <p class="why">插件可以定制Claude以适应特定工作场景，帮助团队提高生产力和一致性，解决了知识工作中常见的沟通与协作效率低下的问题。 — 该项目通过提供可定制的插件来提升团队的工作效率，具有较大的应用潜力，可能在知识工作领域引发新一轮的效率革新，但尚需观察市场接受度和实际效果。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/cloudflare/cloudflare-os">cloudflare/cloudflare-os</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/生产力工具 · TypeScript
+    · +68 today · 12086 stars</div>
+  <p>Cloudflare OS 是一个面向 AI 生产力的环境，旨在帮助企业安全高效地利用 AI 工具，具备很大的潜力。</p>
+  <p class="why">提供一个安全的环境，使企业员工能够以简化的方式使用 AI 工具完成日常任务。 — 项目结合了 AI 和组织生产力的需求，具有良好的应用前景，但仍处于开发阶段，功能尚不成熟。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/konvajs/konva">konvajs/konva</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">前端 · TypeScript
+    · +62 today · 15348 stars</div>
+  <p>Konva.js 是一个用于构建交互式图形和编辑器的 HTML5 Canvas 框架，支持动画、拖放和导出等功能。</p>
+  <p class="why">简化了基于 Canvas 的交互式图形的开发，使得构建图形编辑器和白板应用变得更容易。 — 该项目具有广泛的应用场景和强大的功能，适合前端开发中需要图形交互的需求，能显著提升用户体验，因此被认为是一个重要的工具。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/promptfoo/promptfoo">promptfoo/promptfoo</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/前端/安全 · TypeScript
+    · +52 today · 28567 stars</div>
+  <p>Promptfoo为LLM应用的评估和红队测试提供了强有力的工具，可以提高安全性和可靠性。</p>
+  <p class="why">解决了LLM应用中的安全性和性能测试问题，帮助开发者更高效地进行风险评估和模型比较。 — Promptfoo具备良好的应用场景和潜在影响力，尤其是在越来越多以LLM为基础的应用程序出现的背景下，提供了一种有效的测试和评估方法，大幅提高了开发效率和应用安全性。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/lobehub/lobehub">lobehub/lobehub</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/人工智能助理/团队协作工具 · TypeScript
+    · +40 today · 86738 stars</div>
+  <p>LobeHub是一个团队协作工具，允许在已使用的聊天平台中添加智能代理，能够自主承担工作并逐渐提高性能。</p>
+  <p class="why">LobeHub通过智能代理的引入简化了团队任务管理，提高了工作效率，让团队能够集中精力于更重要的任务。 — 项目引入了智能代理的概念，可能会显著提高团队工作效率，具有一定的革命性，值得关注。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/pmndrs/react-three-fiber">pmndrs/react-three-fiber</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">前端 · TypeScript
+    · +38 today · 34479 stars</div>
+  <p>react-three-fiber 是一个将 React 与 Three.js 结合的工具，提供了用于构建 3D 场景的便捷方式。</p>
+  <p class="why">解决了如何在 React 生态系统中高效使用 Three.js 进行 3D 编程的问题，并且不增加性能开销。 — 该项目能够显著提升在 React 环境中使用 Three.js 的开发效率，并且可以与 React 的生态完美结合，具有颠覆性的潜力，适合需要创建复杂 3D 用户界面的应用。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/oraios/serena">oraios/serena</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/开发工具/基础设施 · Python
+    · +36 today · 32332 stars</div>
+  <p>Serena 是一种强大的MCP工具包，旨在提高代码编辑和检索的效率，特别是在复杂的代码库中。</p>
+  <p class="why">解决了在大型代码库中高效、可靠地进行代码检索、编辑和重构的问题。 — Serena 提供了高度抽象的工具，提升了开发人员和AI代理的生产力，具有显著的实用性和潜力。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/sun168567/cc-desk-tunnel">sun168567/cc-desk-tunnel</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">前端/开发工具 · TypeScript
+    · +28 today · 1790 stars</div>
+  <p>CC Desk Tunnel 是一个将 Claude Code 集中在服务器上运行的工具，支持多设备共享和免公网连通，是在无公网环境中进行开发的一种解决方案。</p>
+  <p class="why">通过集中管理会话和上下文，解决了多台电脑间切换的麻烦，并且不需要公网地址访问内网设备。 — 该项目提供了一种高效的方法来集中管理开发环境，并允许用户在不同设备上无缝访问相同会话，具有实际应用价值和市场潜力。</p>
+</article>
+
+<footer class="site">tracked by <a href="https://github.com/DawnZYC/trend-radar">trend-radar</a></footer>
+</div></body></html>
