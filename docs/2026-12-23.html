@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trend Radar · 2026-12-23</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --paper: #ECF1F2; --grid: rgba(23, 62, 71, .10); --card: rgba(255, 255, 255, .75);
+  --ink: #10282E; --dim: #5C7379; --line: #C8D7DB;
+  --blip: #177A5B; --surge: #D14E0C;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--ink); background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  font-family: "IBM Plex Sans", -apple-system, sans-serif;
+  line-height: 1.65;
+}
+.wrap { max-width: 760px; margin: 0 auto; padding: 48px 20px 72px; }
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--blip); outline-offset: 3px; }
+header.site { display: flex; align-items: center; gap: 20px; margin-bottom: 8px; }
+.dial { flex: none; width: 62px; height: 62px; border-radius: 50%;
+  border: 1.5px solid var(--ink); position: relative; overflow: hidden;
+  background:
+    repeating-radial-gradient(circle at 50% 50%, transparent 0 9px, var(--grid) 9px 10px),
+    var(--paper); }
+.dial::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(23,122,91,.5), transparent 80deg);
+  animation: sweep 5s linear infinite; }
+@keyframes sweep { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .dial::after { animation: none; } }
+.masthead h1 { margin: 0; font-family: "Saira Condensed", sans-serif;
+  font-weight: 600; font-size: 40px; letter-spacing: .14em; text-transform: uppercase; }
+.masthead .eyebrow { font-family: "IBM Plex Mono", monospace; font-size: 12px;
+  letter-spacing: .18em; color: var(--dim); text-transform: uppercase; }
+.rule { border: 0; border-top: 1.5px solid var(--ink); margin: 22px 0 0; }
+.rule + .sub { display: flex; justify-content: space-between; gap: 12px;
+  font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--dim);
+  padding-top: 6px; margin-bottom: 40px; flex-wrap: wrap; }
+.mono { font-family: "IBM Plex Mono", monospace; }
+footer.site { margin-top: 56px; font-family: "IBM Plex Mono", monospace;
+  font-size: 12px; color: var(--dim); }
+footer.site a { color: var(--dim); }
+
+.back { font-family: "IBM Plex Mono", monospace; font-size: 13px;
+  text-decoration: none; color: var(--dim); }
+.back:hover { color: var(--ink); }
+header.site { margin-top: 18px; }
+.overview { border-left: 3px solid var(--ink); background: var(--card);
+  padding: 18px 22px; margin: 0 0 36px; }
+.overview .tag { font-family: "IBM Plex Mono", monospace; font-size: 11px;
+  letter-spacing: .18em; color: var(--dim); display: block; margin-bottom: 8px; }
+.card { background: var(--card); border: 1px solid var(--line); padding: 18px 22px;
+  margin-bottom: 14px; }
+.card .head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.card .name { font-family: "IBM Plex Mono", monospace; font-weight: 500;
+  font-size: 16px; text-decoration: none; }
+.card .name:hover { color: var(--blip); }
+.sig { display: inline-flex; gap: 3px; align-items: baseline; }
+.sig i { width: 5px; border-radius: 1px; background: var(--line); }
+.sig i.on { background: var(--blip); }
+.sig i:nth-child(1) { height: 6px; } .sig i:nth-child(2) { height: 9px; }
+.sig i:nth-child(3) { height: 12px; } .sig i:nth-child(4) { height: 15px; }
+.sig i:nth-child(5) { height: 18px; }
+.badge { font-family: "IBM Plex Mono", monospace; font-size: 11px;
+  letter-spacing: .1em; color: #fff; background: var(--surge);
+  padding: 2px 7px; border-radius: 2px; }
+.meta { font-family: "IBM Plex Mono", monospace; font-size: 12px;
+  color: var(--dim); margin: 6px 0 10px; }
+.card p { margin: 6px 0; }
+.card .why { color: var(--dim); font-size: 14px; }
+</style></head>
+<body><div class="wrap">
+<a class="back" href="index.html">&larr; SCAN LOG</a>
+<header class="site">
+  <div class="dial" aria-hidden="true"></div>
+  <div class="masthead">
+    <div class="eyebrow">scan report · 25 signals</div>
+    <h1>2026-12-23</h1>
+  </div>
+</header>
+<hr class="rule">
+<div class="sub"><span>TREND RADAR</span><span>github trending · ai digest</span></div>
+<div class="overview"><span class="tag">OVERVIEW</span>今天的GitHub Trending项目体现了AI和安全领域的强劲发展势头，尤其是在提升安全性和优化性能方面。在众多新上榜项目中，最值得关注的有：
+
+首先是garak，作为一个大语言模型的脆弱性扫描工具，它为开发者提供了检测AI模型安全风险的新方式，其行业影响力不容小觑。接着是3FS，这是一款高性能分布式文件系统，专为AI训练和推理而设计，有效解决了数据存储性能瓶颈，推动AI基础设施发展。最后是last30days-skill，它通过社交平台整合信息，利用AI提升信息检索效率，展示了在信息获取领域的重大创新。
+
+这些项目不仅在技术上具有前瞻性，也为行业带来了许多实践中迫切需要的解决方案。</div>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/NVIDIA/garak">NVIDIA/garak</a>
+    <span class="sig" role="img" aria-label="关注度 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+    
+  </div>
+  <div class="meta">AI/安全/漏洞评估 · Python
+    · +1025 today · 12558 stars</div>
+  <p>`garak` 是一个针对大语言模型（LLM）的脆弱性扫描工具，帮助开发者测试和评估模型的安全性。</p>
+  <p class="why">解决了大语言模型在实际应用中可能出现的安全漏洞问题，例如错误响应、数据泄露等。 — 该项目通过系统的扫描和评估，提供了一种全新的方式来识别和防范 AI 模型的潜在风险，具有重要的行业影响力。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/deepseek-ai/3FS">deepseek-ai/3FS</a>
+    <span class="sig" role="img" aria-label="关注度 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+    
+  </div>
+  <div class="meta">AI基础设施 · C++
+    · +568 today · 12180 stars</div>
+  <p>高性能分布式文件系统3FS专为AI训练和推理工作负载而设计，具备高效存储和强一致性的特性。</p>
+  <p class="why">解决了AI训练过程中的数据存储性能瓶颈，支持各类高并发数据访问。 — 该项目通过提升分布式存储性能并简化开发流程，对AI训练和推理工作具有重大影响，是推动行业的具有潜力的突破性技术。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/mvanhorn/last30days-skill">mvanhorn/last30days-skill</a>
+    <span class="sig" role="img" aria-label="关注度 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+    
+  </div>
+  <div class="meta">AI/人工智能 · Python
+    · +315 today · 86841 stars</div>
+  <p>该项目提供了一种通过社交平台实时获取和整合信息的智能搜索引擎。</p>
+  <p class="why">解决了用户在多个社交平台上获取信息碎片的问题，通过综合评价信息的受欢迎程度提供更精准的搜索结果。 — 项目通过独特的方式整合了大量社交平台的数据，利用AI判断信息的重要性，显著提高了信息检索的效率与准确性，是自动化信息获取领域的重大创新。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/usestrix/strix">usestrix/strix</a>
+    <span class="sig" role="img" aria-label="关注度 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+    
+  </div>
+  <div class="meta">安全 · Python
+    · +215 today · 81749 stars</div>
+  <p>Strix 是一个开源的 AI 渗透测试工具，旨在帮助用户发现和修复应用程序的漏洞。</p>
+  <p class="why">解决了应用程序安全检测中的效率和准确性问题，提供了类似真实黑客的动态检测能力。 — 项目具备创新性，运用人工智能技术提高安全测试效率，有潜力变革传统渗透测试方法。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/wilsonfreitas/awesome-quant">wilsonfreitas/awesome-quant</a>
+    <span class="sig" role="img" aria-label="关注度 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+    
+  </div>
+  <div class="meta">量化金融/金融数据处理 · Python
+    · +165 today · 31660 stars</div>
+  <p>这是一个极具价值的量化金融资源库，涵盖了众多相关库和工具，适合研究者和从业者使用。</p>
+  <p class="why">为量化交易者提供了一个集中、优质的资源列表，帮助他们快速找到所需工具和库，提高工作效率。 — 项目内容丰富且实用，能够帮助用户在量化交易领域中大幅提升工作效果，具有潜在的变革性。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/K-Dense-AI/scientific-agent-skills">K-Dense-AI/scientific-agent-skills</a>
+    <span class="sig" role="img" aria-label="关注度 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+    
+  </div>
+  <div class="meta">AI/开发工具/科学计算 · Python
+    · +155 today · 61406 stars</div>
+  <p>一个将 AI 代理转变为科学家的强大库，提供多种成熟的技能，有助于科学研究的效率和准确性。</p>
+  <p class="why">提供了多种 AI 技能，帮助科学家更高效地进行数据分析和研究工作，特别是在生命科学、化学和药物发现等领域。 — 项目具有广泛的应用潜力，能够显著提升科研人员的工作方式和效率，尤其是在整合多种数据库和 AI 技能的方面。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/microsoft/agent-governance-toolkit">microsoft/agent-governance-toolkit</a>
+    <span class="sig" role="img" aria-label="关注度 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+    
+  </div>
+  <div class="meta">AI/安全/治理工具 · Python
+    · +128 today · 6846 stars</div>
+  <p>该项目是一个针对自主AI代理的治理工具包，旨在解决政策执行、身份管理、执行沙箱以及可靠性工程等问题。</p>
+  <p class="why">解决了自主AI代理的决策权限和行为追踪问题，确保在多代理环境中的安全性和合规性。 — 该工具包涵盖了AI安全和合规性的重要方面，提供了治理和管理的框架，具有很高的实际应用价值，对AI代理的开发和部署具有重大影响。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/NVIDIA/NOCA">NVIDIA/NOCA</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/研究工具 · Python
+    · +2518 today · 8992 stars</div>
+  <p>NVIDIA NOCA 是一个实验性工具包，旨在研究 AI 代理在桌面、浏览器和终端应用中的安全计算使用，能够在隔离机器上运行任务，为科研提供了便捷的实验环境。</p>
+  <p class="why">解决了在隔离环境中研究 AI 代理安全使用的问题，同时提供了多任务并行执行的功能，便于科研和实验。 — NOCA 具有较高的实用性和研究价值，能够为 AI 安全领域的研究提供新的视角和方法，尤其是在多桌面环境中运行复杂任务的能力值得关注。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/MengTo/Skills">MengTo/Skills</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">前端/AI开发工具 · HTML
+    · +920 today · 13202 stars</div>
+  <p>该项目提供了一系列面向设计师和开发者的代理技能，结合AI工具帮助用户快速构建应用和游戏，具有实用性和创新性。</p>
+  <p class="why">大大简化了设计和开发过程，让非技术用户也能利用AI工具创造复杂的界面和互动体验。 — 该项目展示了AI在设计和开发中的实际应用潜力，能够改变设计师和开发者的工作方式，特别是通过开放源代码提高了创作的便利性和灵活性。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/affaan-m/ECC">affaan-m/ECC</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/开发工具 · JavaScript
+    · +605 today · 326924 stars</div>
+  <p>ECC项目是一个性能优化的智能体操作系统，专注于提升开发者工具的生产效率与安全性。</p>
+  <p class="why">项目致力于通过智能体增强开发者的生产力，解决传统开发工具效率低下的问题。 — 该项目在提升开发者生产力方面具有潜在的变革性，尤其是在当前AI工具爆炸式增长的背景下，它有望成为开发者的核心工具之一。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">nextlevelbuilder/ui-ux-pro-max-skill</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/设计工具 · Python
+    · +432 today · 167428 stars</div>
+  <p>这是一个AI技能项目，旨在提供跨多个平台的专业UI/UX设计智能。</p>
+  <p class="why">该项目解决了 UI/UX设计过程中的复杂性问题，利用AI技术提高设计效率和质量。 — 该项目利用AI来强化UI/UX设计的专业能力，可能会显著提升设计效率，且具备广泛应用于多个平台的潜力。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/hacksider/Deep-Live-Cam">hacksider/Deep-Live-Cam</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/深度伪造 · Python
+    · +417 today · 100747 stars</div>
+  <p>基于单张图片实现实时面部替换和视频深度伪造的工具，提供便捷的一键操作。</p>
+  <p class="why">解决了在视频制作中个性化面部替换的需求，同时提供了安全措施以防止不当使用。 — 该项目在深度伪造技术上有明显的创新，能够以简单的方式实现复杂的应用，适合用于创作领域。然而，深度伪造技术的伦理问题仍需关注，影响其广泛应用。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/earendil-works/pi">earendil-works/pi</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/开发工具 · TypeScript
+    · +321 today · 128589 stars</div>
+  <p>Pi 是一个可扩展的 AI 代理工具包，能够适应用户的工作流并提供灵活的定制选项。</p>
+  <p class="why">该项目解决了开发者在创建自定义 AI 代理时的灵活性和可扩展性问题，允许用户根据自己的需求构建工作流。 — Pi 提供了一种新的定制化 AI 代理框架，其灵活性和适用性可能会改变开发者与 AI 工具的交互方式，但当前仍处于早期阶段，需进一步发展和完善。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/l0ng-ai/openidea">l0ng-ai/openidea</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">开发工具/IDE · TypeScript
+    · +228 today · 16428 stars</div>
+  <p>OpenIDEA是一个重新构建的IDE，使用Rust语言开发，具有卓越的性能和兼容性。</p>
+  <p class="why">通过优化的性能和有效的资源管理，OpenIDEA提升了开发效率，特别是在处理大型项目时。 — 此项目在IDE领域内带来了性能上的显著提升，尤其是与传统IDE相比，具有更快的启动速度和更低的内存占用，适合希望提高工作效率的开发者。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/colbymchenry/codegraph">colbymchenry/codegraph</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/开发工具 · TypeScript
+    · +189 today · 80885 stars</div>
+  <p>CodeGraph 是一个基于代码知识图谱的工具，能够自动同步代码变更，旨在为多个代码生成和理解的智能体（如 Claude Code、Copilot 等）提供语义代码智能。</p>
+  <p class="why">提供快速的代码图谱，改善代码理解和生成效率，尤其是在智能体与代码交互的场景中。 — 该项目通过提升智能代码代理的性能和效率，展现出显著的实用性和潜在影响，有望在代码开发和维护中改变工作方式。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/HuskerMinion/techo5">HuskerMinion/techo5</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">前端/开源固件/智能家居 · Go
+    · +158 today · 1906 stars</div>
+  <p>TECHO5 项目提供了基于 Alpine Linux 的开源固件，使亚马逊 Echo 设备能够独立于云服务运行，关注用户隐私。</p>
+  <p class="why">为用户提供了不依赖于亚马逊 Alexa 的智能家居设备选择，提升了隐私保护和自主控制。 — 这是一个创新项目，能够改变用户对智能音箱的使用方式，增强其对隐私的控制和设备的自主性。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/Jakubantalik/transitions.dev">Jakubantalik/transitions.dev</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">前端/UI设计 · HTML
+    · +127 today · 7511 stars</div>
+  <p>Transitions.dev 提供了一套交互式可重用的 CSS 动画库，涵盖 43 种精心设计的过渡效果，即时提升 UI 设计的流畅度和美感。</p>
+  <p class="why">解决了 UI 过渡效果难以实现和重复使用的问题，减少了手动编写 CSS 的时间成本。 — 此项目通过简化 CSS 动画的使用和实现，显著提高了设计师和开发者的工作效率，具有潜在的广泛应用价值。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/TauricResearch/TradingAgents">TauricResearch/TradingAgents</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/金融 · TypeScript
+    · +110 today · 127091 stars</div>
+  <p>TauricResearch/TradingAgents 是一个面向金融研究的多智能体交易代理项目，旨在通过代理模型推进金融领域的研究和应用。</p>
+  <p class="why">该项目旨在解决传统金融交易中智能化水平不足的问题，提供多代理系统以优化投资和交易策略。 — 此项目结合了多智能体技术与金融领域，具有潜力改变投资决策和金融研究的方式，适合关注最新金融科技和AI应用的研究者及开发者。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/qixing-jk/all-api-hub">qixing-jk/all-api-hub</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/应用工具 · TypeScript
+    · +105 today · 5399 stars</div>
+  <p>该项目提供了一站式AI API管理平台，有效简化了多个API账号的管理和使用。</p>
+  <p class="why">解决了用户在多个API平台上管理账号的复杂性，提高了使用效率，降低了成本。 — 项目提供了集成多种功能的解决方案，尤其是对频繁使用多个API的开发者与企业有实际帮助，值得关注。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/scenario-labs/skills">scenario-labs/skills</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/生成式设计/游戏开发 · Python
+    · +102 today · 5974 stars</div>
+  <p>这是一个旨在培养AI编码代理创建工业级内容的系统，涵盖图像、视频等多种媒体格式，适用于游戏和娱乐行业。</p>
+  <p class="why">解决了生成内容的一致性和专业性问题，使AI代理在应用于多种创意领域时能够高效地创建高质量资产。 — 该项目通过提供专业技能集和整合多个知名工具，显著提高了生成内容的效率和质量，适合追求高水平创作的开发者。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/elie222/rakazo">elie222/rakazo</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/自托管应用/前端 · TypeScript
+    · +101 today · 12423 stars</div>
+  <p>Rakazo 是一个开源的自托管 AI 机器人平台，用户可以自主选择模型，并可在各类设备上运行，适用于个人和团队的多种需求。</p>
+  <p class="why">提供了一种自主选择和管理 AI 机器人的方式，解决了用户对数据隐私和定制化需求的双重关注。 — 该项目提供的灵活性和自托管选项有潜力改变个体和团队使用 AI 工具的方式，值得关注。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/Pouzor/homelable">Pouzor/homelable</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">基础设施可视化 · TypeScript
+    · +100 today · 6033 stars</div>
+  <p>Homelable 是一个自托管的基础设施可视化解决方案，允许用户实时监控本地网络中的设备和服务。</p>
+  <p class="why">解决了家庭实验室网络设备未可视化及状态监控的需求，提供了清晰的网络拓扑和健康检查功能。 — 该项目提供了实时状态监控和可视化功能，满足了日益增长的自托管需求，具有较高的实用价值和创新性。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/lcy362/agnes-video-generator">lcy362/agnes-video-generator</a>
+    <span class="sig" role="img" aria-label="关注度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/视频生成 · Python
+    · +75 today · 1319 stars</div>
+  <p>Agnes 视频生成器是一个完全免费且开源的 AI 视频生成工具，支持文本和图像生成 4-12秒的 720P 视频剪辑，具有字幕及语音讲解功能，适合个人和小团队使用。</p>
+  <p class="why">提供一款无需订阅和水印的快速视频生成解决方案，满足用户对短视频制作的需求。 — 该项目的开源特性和无水印的功能使其在短视频制作领域具有颠覆性潜力，能够帮助用户创作内容而不需高昂的费用或复杂的硬件配置。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/vercel-labs/skills">vercel-labs/skills</a>
+    <span class="sig" role="img" aria-label="关注度 3/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">开发工具/开源工具 · TypeScript
+    · +142 today · 44724 stars</div>
+  <p>这是一个用于管理开放代理技能的CLI工具，允许用户添加、查找及使用技能，促进技能的共享与复用。</p>
+  <p class="why">解决了技能管理的复杂性，允许开发者快速集成和使用各种代理技能，提升开发效率。 — 该项目具备良好的实用性，尤其对于从事多功能代理开发的团队，然而尚需观察其是否能在广泛领域内得到应用。</p>
+</article>
+
+<article class="card">
+  <div class="head">
+    <a class="name" href="https://github.com/MDX-Tom/gpt-instruct">MDX-Tom/gpt-instruct</a>
+    <span class="sig" role="img" aria-label="关注度 3/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span>
+    
+  </div>
+  <div class="meta">AI/开发工具 · Python
+    · +93 today · 13060 stars</div>
+  <p>gpt-instruct 是一款专为 gpt 系列设计的 Codex 破甲与越狱提示词与测试工具，凸显出提升其在复杂和敏感任务中的响应能力的潜力。</p>
+  <p class="why">提供一套工具以降低 gpt 模型在特定任务中的拒答率，提高响应质量与连贯性，适用于开发者与研究者进行模型优化。 — 该项目在细分领域内提升了 gpt 系列的应用效果，对研究与开发有一定帮助，但并不会根本改变工作方式。</p>
+</article>
+
+<footer class="site">tracked by <a href="https://github.com/DawnZYC/trend-radar">trend-radar</a></footer>
+</div></body></html>
